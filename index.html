@@ -1,5 +1,83 @@
 <!DOCTYPE html>
-<html>
-    <head></head>
-    <body></body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realms | Story World Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Realms</h1>
+      <p>Build, track, and expand your story worlds.</p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Create a Realm</h2>
+        <form id="realm-form">
+          <label>
+            Name
+            <input id="realm-name" required placeholder="The Crimson Isles" />
+          </label>
+          <label>
+            Genre
+            <input id="realm-genre" required placeholder="Fantasy, Sci-fi, Mystery..." />
+          </label>
+          <label>
+            Description
+            <textarea id="realm-description" rows="4" placeholder="What makes this world unique?"></textarea>
+          </label>
+          <button type="submit">Add Realm</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2>Your Realms</h2>
+          <button id="clear-all" class="danger" type="button">Clear All</button>
+        </div>
+        <div id="empty-state" class="empty">No realms yet. Start by creating your first one.</div>
+        <ul id="realm-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Stats</h2>
+        <div class="stats">
+          <article>
+            <strong id="count-realms">0</strong>
+            <span>Total Realms</span>
+          </article>
+          <article>
+            <strong id="count-genres">0</strong>
+            <span>Genres Used</span>
+          </article>
+          <article>
+            <strong id="count-notes">0</strong>
+            <span>Total Notes</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <template id="realm-item-template">
+      <li class="realm-item">
+        <div class="row">
+          <div>
+            <h3 class="realm-title"></h3>
+            <small class="realm-meta"></small>
+          </div>
+          <button class="danger delete-btn" type="button">Delete</button>
+        </div>
+        <p class="realm-description"></p>
+        <form class="note-form">
+          <input class="note-input" placeholder="Add lore note..." />
+          <button type="submit">Add Note</button>
+        </form>
+        <ul class="note-list"></ul>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
 </html>
